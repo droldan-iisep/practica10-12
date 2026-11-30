@@ -2,30 +2,87 @@
 // ALUMNO 1 - Almacenamiento y sesión (localStorage)
 // Rama: alumno1-storage   |   Solo modificar ESTE archivo
 // ===================================================
-// Los demás archivos usan el objeto BD. NO cambies los nombres
-// de las funciones; solo completa su contenido.
 const BD = {
   CLAVE_USUARIOS: "usuarios",
   CLAVE_SESION: "sesion",
 
-  // TODO: devolver la lista de usuarios guardada en localStorage (o [] si no hay)
-  obtenerUsuarios() { return []; },
+  // Devuelve la lista de usuarios (o [] si todavía no hay nada)
+  obtenerUsuarios() {
+    const crudo = localStorage.getItem(this.CLAVE_USUARIOS);
+    if (!crudo) {
+      return [];
+    }
+    try {
+      const lista = JSON.parse(crudo);
+      return Array.isArray(lista) ? lista : [];
+    } catch (e) {
+      // Si el JSON está corrupto, mejor empezar limpio
+      return [];
+    }
+  },
 
-  // TODO: guardar la lista en localStorage (JSON.stringify)
-  guardarUsuarios(lista) {},
+  // Guarda la lista como texto JSON
+  guardarUsuarios(lista) {
+    const texto = JSON.stringify(lista);
+    localStorage.setItem(this.CLAVE_USUARIOS, texto);
+  },
 
-  // TODO: buscar un usuario por nombre de usuario (sin importar mayúsculas)
-  buscarUsuario(usuario) { return null; },
+  // Busca por nombre de usuario sin distinguir mayúsculas/minúsculas
+  buscarUsuario(usuario) {
+    const objetivo = String(usuario).trim().toLowerCase();
+    const lista = this.obtenerUsuarios();
+    for (let i = 0; i < lista.length; i++) {
+      if (String(lista[i].usuario).toLowerCase() === objetivo) {
+        return lista[i];
+      }
+    }
+    return undefined;
+  },
 
-  // TODO: validar que no exista y agregarlo. Devolver { ok, mensaje }
-  registrarUsuario(datos) { return { ok: false, mensaje: "Pendiente: Alumno 1 (storage.js)" }; },
+  // Registra un usuario nuevo si el nombre no está ocupado
+  registrarUsuario(datos) {
+    if (!datos || !datos.usuario) {
+      return { ok: false, mensaje: "Datos de registro incompletos." };
+    }
 
-  // TODO: comprobar usuario y clave, guardar la sesión. Devolver { ok, mensaje }
-  iniciarSesion(usuario, clave) { return { ok: false, mensaje: "Pendiente: Alumno 1 (storage.js)" }; },
+    const yaExiste = this.buscarUsuario(datos.usuario);
+    if (yaExiste) {
+      return { ok: false, mensaje: "El usuario ya existe." };
+    }
 
-  // TODO: devolver el usuario con sesión activa (o null)
-  usuarioActual() { return null; },
+    const lista = this.obtenerUsuarios();
+    lista.push(datos);
+    this.guardarUsuarios(lista);
 
-  // TODO: borrar la sesión de localStorage
-  cerrarSesion() {}
+    return { ok: true, mensaje: "Registro exitoso." };
+  },
+
+  // Comprueba credenciales y deja la sesión abierta
+  iniciarSesion(usuario, clave) {
+    const encontrado = this.buscarUsuario(usuario);
+
+    if (!encontrado || encontrado.clave !== clave) {
+      return { ok: false, mensaje: "Usuario o contraseña incorrectos." };
+    }
+
+    // En la sesión guardamos solo el nombre de usuario (string)
+    localStorage.setItem(this.CLAVE_SESION, encontrado.usuario);
+
+    return { ok: true, mensaje: "Bienvenido, " + encontrado.nombre };
+  },
+
+  // Devuelve el objeto del usuario logueado, o null si no hay sesión
+  usuarioActual() {
+    const nombreSesion = localStorage.getItem(this.CLAVE_SESION);
+    if (!nombreSesion) {
+      return null;
+    }
+    const usuario = this.buscarUsuario(nombreSesion);
+    return usuario || null;
+  },
+
+  // Elimina la sesión
+  cerrarSesion() {
+    localStorage.removeItem(this.CLAVE_SESION);
+  }
 };
