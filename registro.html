@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro | Práctica 10-12</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-auth">
+  <main class="tarjeta">
+    <h1>Crear cuenta</h1>
+    <p class="subtitulo">Completa tus datos</p>
+
+    <form id="formRegistro" novalidate>
+      <label for="regNombre">Nombre completo</label>
+      <input type="text" id="regNombre" placeholder="Ej. Ana Pérez">
+
+      <label for="regUsuario">Usuario</label>
+      <input type="text" id="regUsuario" placeholder="Mínimo 4 caracteres">
+
+      <label for="regCorreo">Correo</label>
+      <input type="email" id="regCorreo" placeholder="correo@ejemplo.com">
+
+      <label for="regClave">Contraseña</label>
+      <input type="password" id="regClave" placeholder="Mínimo 6 caracteres">
+
+      <label for="regClave2">Repetir contraseña</label>
+      <input type="password" id="regClave2" placeholder="Repite la contraseña">
+
+      <button type="submit" class="btn">Registrarme</button>
+      <p id="regMensaje" class="mensaje"></p>
+    </form>
+
+    <p class="enlace">¿Ya tienes cuenta? <a href="index.html">Inicia sesión</a></p>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/registro.js"></script>
+</body>
+</html>
