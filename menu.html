@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú principal | Práctica 10-12</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina-menu">
+  <header class="barra">
+    <button id="btnMenu" class="btn-icono" aria-label="Abrir menú">&#9776;</button>
+    <h2>Práctica 10-12</h2>
+    <div class="usuario">
+      Hola, <span id="nombreUsuario">usuario</span>
+      <button id="btnSalir" class="btn btn-chico">Salir</button>
+    </div>
+  </header>
+
+  <nav id="menuLateral" class="menu-lateral">
+    <ul>
+      <li><a href="#" class="menu-item activo" data-seccion="inicio">Inicio</a></li>
+      <li><a href="#" class="menu-item" data-seccion="perfil">Mi perfil</a></li>
+      <li><a href="#" class="menu-item" data-seccion="cursos">Cursos</a></li>
+      <li><a href="#" class="menu-item" data-seccion="notas">Notas</a></li>
+      <li><a href="#" class="menu-item" data-seccion="config">Configuración</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido" class="contenido">
+    <section id="sec-inicio" class="seccion visible">
+      <h1>Inicio</h1>
+      <p>Bienvenido al sistema. Usa el menú para navegar.</p>
+      <div class="tarjetas">
+        <div class="mini"><strong id="totalUsuarios">0</strong><span>Usuarios registrados</span></div>
+        <div class="mini"><strong>5</strong><span>Cursos</span></div>
+        <div class="mini"><strong id="fechaHoy">-</strong><span>Fecha de hoy</span></div>
+      </div>
+    </section>
+
+    <section id="sec-perfil" class="seccion">
+      <h1>Mi perfil</h1>
+      <p><b>Nombre:</b> <span id="perfilNombre"></span></p>
+      <p><b>Usuario:</b> <span id="perfilUsuario"></span></p>
+      <p><b>Correo:</b> <span id="perfilCorreo"></span></p>
+    </section>
+
+    <section id="sec-cursos" class="seccion">
+      <h1>Cursos</h1>
+      <ul id="listaCursos" class="lista"></ul>
+    </section>
+
+    <section id="sec-notas" class="seccion">
+      <h1>Notas</h1>
+      <table class="tabla">
+        <thead><tr><th>Curso</th><th>Nota</th><th>Estado</th></tr></thead>
+        <tbody id="tablaNotas"></tbody>
+      </table>
+    </section>
+
+    <section id="sec-config" class="seccion">
+      <h1>Configuración</h1>
+      <label class="interruptor">
+        <input type="checkbox" id="chkOscuro"> Modo oscuro
+      </label>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>
