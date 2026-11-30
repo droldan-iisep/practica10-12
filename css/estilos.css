@@ -1,0 +1,20 @@
+/* ===================================================
+   ALUMNO 5 - Estilos y diseño responsive
+   Rama: alumno5-estilos   |   Solo modificar ESTE archivo
+   ===================================================
+   Clases usadas en el HTML:
+   Login/registro: .pagina-auth .tarjeta .subtitulo .campo-clave .btn-ojo
+                   .btn .mensaje .error .exito .enlace
+   Menú: .pagina-menu .barra .btn-icono .usuario .btn-chico .menu-lateral
+         .menu-item .activo .abierto .contenido .seccion .visible
+         .tarjetas .mini .lista .tabla .aprobado .desaprobado .interruptor
+   Modo oscuro: body.oscuro
+
+   TODO 1: diseño de las tarjetas de login y registro (centradas, con sombra)
+   TODO 2: barra superior fija y menú lateral
+   TODO 3: .seccion oculta por defecto; .seccion.visible se muestra  (IMPORTANTE)
+   TODO 4: estilos de tabla, lista, mensajes de error/éxito
+   TODO 5: modo oscuro y @media (max-width: 768px) para celular
+*/
+.seccion { display: none; }
+.seccion.visible { display: block; }
