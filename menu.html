@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Menú principal | Práctica 10-12</title>
   <link rel="stylesheet" href="css/estilos.css">
+  
+  <!-- LIBRERÍA PARA EL GRÁFICO -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body class="pagina-menu">
   <header class="barra">
@@ -27,41 +30,134 @@
   </nav>
 
   <main id="contenido" class="contenido">
+    <!-- INICIO (Código de tu compañero) -->
     <section id="sec-inicio" class="seccion visible">
-      <h1>Inicio</h1>
-      <p>Bienvenido al sistema. Usa el menú para navegar.</p>
+      <div class="banner-bienvenida">
+        <div class="banner-texto">
+          <span class="banner-saludo" id="saludoHora">Buenos días</span>
+          <h1 id="bienvenida">Bienvenido, <span id="nombreBanner">usuario</span> 👋</h1>
+          <p id="fraseMotivacional">Cada día es una oportunidad para aprender algo nuevo.</p>
+          <span class="banner-fecha" id="fechaHoy">-</span>
+        </div>
+        <div class="banner-icono">🎓</div>
+      </div>
       <div class="tarjetas">
-        <div class="mini"><strong id="totalUsuarios">0</strong><span>Usuarios registrados</span></div>
-        <div class="mini"><strong>5</strong><span>Cursos</span></div>
-        <div class="mini"><strong id="fechaHoy">-</strong><span>Fecha de hoy</span></div>
+        <div class="mini tarjeta-azul"><div class="mini-icono">👥</div><div class="mini-info"><strong id="totalUsuarios">0</strong><span>Usuarios registrados</span></div></div>
+        <div class="mini tarjeta-morada"><div class="mini-icono">📚</div><div class="mini-info"><strong id="totalCursos">0</strong><span>Cursos activos</span></div></div>
+        <div class="mini tarjeta-verde"><div class="mini-icono">✅</div><div class="mini-info"><strong id="totalAprobados">0</strong><span>Cursos aprobados</span></div></div>
+        <div class="mini tarjeta-naranja"><div class="mini-icono">📊</div><div class="mini-info"><strong id="promedioNotas">0</strong><span>Promedio general</span></div></div>
+      </div>
+      <div class="panel-progreso">
+        <div class="panel-header"><h2>📈 Tu progreso general</h2><span class="progreso-porcentaje" id="porcentajeProgreso">0%</span></div>
+        <div class="barra-progreso"><div class="barra-progreso-relleno" id="barraProgreso" style="width: 0%"></div></div>
+        <p class="progreso-mensaje" id="mensajeProgreso">Calculando tu avance...</p>
+      </div>
+      <div class="grid-inicio">
+        <div class="panel-inicio"><h3>🏆 Mejor curso</h3><p class="dato-grande" id="mejorCurso">-</p><p class="dato-detalle" id="mejorCursoNota">-</p></div>
+        <div class="panel-inicio"><h3>⚠️ A reforzar</h3><p class="dato-grande" id="cursoReforzar">-</p><p class="dato-detalle" id="cursoReforzarNota">-</p></div>
+        <div class="panel-inicio"><h3>🎯 Estado general</h3><p class="dato-grande" id="estadoGeneral">-</p><p class="dato-detalle" id="detalleEstado">-</p></div>
+        <div class="panel-inicio panel-acciones">
+          <h3>⚡ Accesos rápidos</h3>
+          <div class="botones-rapidos">
+            <button class="btn-rapido" data-ir="perfil">👤 Mi perfil</button>
+            <button class="btn-rapido" data-ir="cursos">📚 Ver cursos</button>
+            <button class="btn-rapido" data-ir="notas">📝 Ver notas</button>
+            <button class="btn-rapido" data-ir="config">⚙️ Configuración</button>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- PERFIL (Mejorado con formulario) -->
     <section id="sec-perfil" class="seccion">
       <h1>Mi perfil</h1>
-      <p><b>Nombre:</b> <span id="perfilNombre"></span></p>
-      <p><b>Usuario:</b> <span id="perfilUsuario"></span></p>
-      <p><b>Correo:</b> <span id="perfilCorreo"></span></p>
+      <div class="perfil-card">
+        <div class="perfil-avatar">
+          <div class="avatar-circulo" id="avatarInicial">U</div>
+          <button type="button" class="btn btn-chico" id="btnCambiarAvatar">Cambiar foto</button>
+          <input type="file" id="inputAvatar" accept="image/*" hidden>
+        </div>
+        <div class="perfil-info">
+          <form id="formPerfil" class="form-perfil" novalidate>
+            <label>Nombre completo <input type="text" id="inputNombre" required minlength="3" autocomplete="name"></label>
+            <label>Usuario <input type="text" id="inputUsuario" required minlength="3" readonly autocomplete="username"><small>El usuario no se puede modificar.</small></label>
+            <label>Correo electrónico <input type="email" id="inputCorreo" required autocomplete="email"></label>
+            <label>Teléfono <input type="tel" id="inputTelefono" autocomplete="tel"></label>
+            <label>Carrera <input type="text" id="inputCarrera" autocomplete="organization"></label>
+            <div id="mensajePerfil" class="mensaje"></div>
+            <button type="submit" class="btn">Guardar cambios</button>
+          </form>
+        </div>
+      </div>
     </section>
 
+    <!-- CURSOS (Código de tu compañero) -->
     <section id="sec-cursos" class="seccion">
       <h1>Cursos</h1>
       <ul id="listaCursos" class="lista"></ul>
     </section>
 
+    <!-- NOTAS (TU PARTE MEJORADA CON PANEL DE ADMIN) -->
     <section id="sec-notas" class="seccion">
-      <h1>Notas</h1>
-      <table class="tabla">
-        <thead><tr><th>Curso</th><th>Nota</th><th>Estado</th></tr></thead>
-        <tbody id="tablaNotas"></tbody>
-      </table>
+      <h1>Mis Notas</h1>
+      
+      <!-- Panel de administrador (visible solo si eres admin) -->
+      <div id="panelAdmin" style="display: none; background: #fef3c7; padding: 20px; border-radius: 12px; margin-bottom: 20px; border-left: 4px solid #f59e0b;">
+        <h3 style="margin-top: 0; color: #b45309;">🔧 Panel de Administrador</h3>
+        <p style="color: #92400e; margin-bottom: 15px;">Como profesor, puedes editar las notas de los alumnos.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+          <div>
+            <label style="font-size: 14px; color: #92400e;">Alumno:</label>
+            <select id="adminSelectAlumno" class="select-estilo" style="width: 100%; margin-top: 5px;"></select>
+          </div>
+          <div>
+            <label style="font-size: 14px; color: #92400e;">Curso:</label>
+            <select id="adminSelectCurso" class="select-estilo" style="width: 100%; margin-top: 5px;"></select>
+          </div>
+          <div>
+            <label style="font-size: 14px; color: #92400e;">Nueva Nota:</label>
+            <input type="number" id="adminInputNota" min="0" max="20" style="width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #cbd5e1; margin-top: 5px;">
+          </div>
+          <div style="display: flex; align-items: flex-end;">
+            <button id="adminBtnGuardar" class="btn" style="background: #f59e0b; margin: 0; padding: 10px;">Guardar Nota</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+        <div>
+            <select id="selectPeriodo" class="select-estilo"><option value="actual">Periodo Actual</option><option value="anterior">Periodo Anterior</option></select>
+            <button id="btnDescargar" class="btn btn-chico" style="background: #10b981; color: white; margin-left: 10px;">📥 Descargar Reporte</button>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button id="btnGraficoBarras" class="btn btn-chico" style="background: #4f46e5; color: white;">Barras</button>
+            <button id="btnGraficoTorta" class="btn btn-chico" style="background: #64748b; color: white;">Torta</button>
+        </div>
+      </div>
+      <div class="contenedor-grafico"><canvas id="graficoNotas"></canvas></div>
+      <div class="resumen-notas">
+        <div class="stat-box"><strong id="promedioGeneral">0</strong><span>Promedio General</span></div>
+        <div class="stat-box verde"><strong id="cursosAprobados">0</strong><span>Cursos Aprobados</span></div>
+        <div class="stat-box amarillo"><strong id="notaMaxima">0</strong><span>Nota Más Alta</span></div>
+      </div>
     </section>
 
+    <!-- CONFIGURACIÓN (TU PARTE) -->
     <section id="sec-config" class="seccion">
       <h1>Configuración</h1>
-      <label class="interruptor">
-        <input type="checkbox" id="chkOscuro"> Modo oscuro
-      </label>
+      <p style="color: #64748b; margin-bottom: 20px;">Personaliza tu experiencia en la plataforma.</p>
+      <div class="panel-config">
+        <div class="columna-opciones">
+            <div class="opcion-config"><div><strong>🌙 Modo Oscuro</strong><p>Cambia los colores de la interfaz.</p></div><label class="switch"><input type="checkbox" id="chkOscuro"><span class="slider"></span></label></div>
+            <div class="opcion-config"><div><strong>🔠 Tamaño de Letra</strong><p>Ajusta el tamaño del texto.</p></div><select id="selectFuente" class="select-estilo"><option value="normal">Normal</option><option value="grande">Grande</option><option value="muy-grande">Muy Grande</option></select></div>
+            <div class="opcion-config"><div><strong>🎨 Color de Acento</strong><p>Elige el color principal.</p></div><div class="paleta-colores"><button class="color-btn" data-color="#4f46e5" style="background: #4f46e5;"></button><button class="color-btn" data-color="#06b6d4" style="background: #06b6d4;"></button><button class="color-btn" data-color="#10b981" style="background: #10b981;"></button><button class="color-btn" data-color="#f59e0b" style="background: #f59e0b;"></button><button class="color-btn" data-color="#ef4444" style="background: #ef4444;"></button></div></div>
+            <div class="opcion-config peligro"><div><strong>⚠️ Restablecer Datos</strong><p>Borra tu sesión y usuarios.</p></div><button id="btnReset" class="btn btn-peligro">Borrar Todo</button></div>
+        </div>
+        <div class="columna-preview">
+            <h3>Vista Previa</h3>
+            <div class="tarjeta-preview" id="tarjetaPreview"><div class="preview-header"><div class="preview-avatar">U</div><div><h4>Usuario Ejemplo</h4><p>usuario@correo.com</p></div></div><div class="preview-cuerpo"><p>Así se verá el texto en la plataforma.</p><button class="btn-preview" id="btnPreview">Botón de Ejemplo</button></div></div>
+        </div>
+      </div>
     </section>
   </main>
 
